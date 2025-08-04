@@ -119,7 +119,6 @@ def show_dashboard():
             # Gráfico de siniestros por mes
             year_to_show = st.selectbox('Selecciona el año:', sorted(siniestros_por_mes['AÑO'].unique()))
             selected_data = siniestros_por_mes[siniestros_por_mes['AÑO'] == year_to_show]
-            st.title("")
             selected_data = selected_data.set_index('MES').loc[:, ['N_VICTIMAS']]
             st.bar_chart(selected_data)
 
@@ -151,15 +150,14 @@ def show_dashboard():
 
     elif selected_view == "año_mes":
         col1, col2 = st.columns(2)
-        
-        with col1:
+    
+        with col1:    
             # Gráfico de siniestros por año y mes
-            st.title("📅 Cantidad de siniestros viales por año y mes")
-            years_to_show = st.multiselect('Selecciona los años:', sorted(siniestros_por_mes['AÑO'].unique()), default=[2016], key='multiselect_years')
+            st.title("Cantidad de siniestros viales por año y mes")
+            years_to_show = st.multiselect('Selecciona los años:', sorted(siniestros_por_mes['AÑO'].unique()), default=[2016])
             siniestros_por_mes['MES_NUMERO'] = siniestros_por_mes['MES'].apply(lambda x: list(calendar.month_name).index(x))
             filtered_data = siniestros_por_mes[siniestros_por_mes['AÑO'].isin(years_to_show)]
             chart_data = filtered_data.pivot(index='MES_NUMERO', columns='AÑO', values='N_VICTIMAS')
-            chart_data.index = [calendar.month_name[i] for i in chart_data.index]  # Convertir los números de los meses a nombres de meses
             st.line_chart(chart_data)
 
         with col2:
@@ -171,10 +169,10 @@ def show_dashboard():
             selected_month = st.selectbox('Selecciona el mes:', list(calendar.month_name)[1:], key='select_month_victims')
 
             # Filtrar los datos según el año y mes seleccionados
-            filtered_data = data[(data['AÑO'] == selected_year) & (data['MES'] == selected_month)]
+            filtered_data_victims = data[(data['AÑO'] == selected_year) & (data['MES'] == selected_month)]
 
             # Agrupar los datos filtrados por tipo de víctima
-            victim_data = filtered_data.groupby('VICTIMA')['N_VICTIMAS'].sum().reset_index()
+            victim_data = filtered_data_victims.groupby('VICTIMA')['N_VICTIMAS'].sum().reset_index()
 
             fig, ax = plt.subplots(figsize=(10, 6))
             sb.barplot(data=victim_data, x='VICTIMA', y='N_VICTIMAS', ax=ax)
@@ -182,7 +180,6 @@ def show_dashboard():
             ax.set_ylabel('Cantidad de Siniestros')
             ax.set_title(f'Siniestros por Tipo de Víctima en {selected_month} {selected_year}')
             st.pyplot(fig)
-
 
     elif selected_view == "mapa":
         col1, col2 = st.columns([3, 1])
@@ -221,6 +218,7 @@ if selection == "Dashboard":
 
 # Ejecutar la función correspondiente a la página seleccionada
 pages[selection]()
+
 
 
 
