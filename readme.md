@@ -2,13 +2,13 @@
  <b>Siniestros viales en la Ciudad de Buenos Aires 2016 - 2021</b>
 </h1>
 
-![image](Imagenes\readme1.jpg)
+![image](Imagenes/readme1.jpg)
 
 <h2 align='center'>
  <b> Segundo Proyecto Individual Henry</b>
 </h2>
 
-![image](Imagenes\readme2.jpg)
+![image](Imagenes/readme2.jpg)
 
 La Ciudad Autónoma de Buenos Aires (CABA), capital de la República Argentina, es una metrópoli vibrante y llena de historia, considerada uno de los principales centros culturales y económicos de América Latina. Con una población de aproximadamente 3 millones de habitantes, Buenos Aires es un núcleo cosmopolita donde se fusionan la tradición y la modernidad, atrayendo a millones de turistas cada año. La ciudad se destaca por su arquitectura europea, sus teatros, y su vida nocturna, además de ser la cuna del tango, un género musical y baile reconocido internacionalmente.
 
